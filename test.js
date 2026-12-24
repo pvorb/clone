@@ -28,17 +28,9 @@ function apartContext(context, script, callback) {
     iframe.style.display = 'none';
     document.body.appendChild(iframe);
 
-    var myCtxId = 'tmpCtx' + Math.random();
-
-    window[myCtxId] = context;
-    iframe.src = 'test-apart-ctx.html?' + myCtxId + '&' + encodeURIComponent(script);
-    iframe.onload = function() {
-      try {
-        callback(iframe.contentWindow.results);
-      } catch (e) {
-        throw e;
-      }
-    };
+    // an empty iframe has the same origin as this page
+    iframe.contentWindow.ctx = context;
+    callback(iframe.contentWindow.eval(script));
   } else {
     console.log('WARNING: cannot create an apart context.');
   }
